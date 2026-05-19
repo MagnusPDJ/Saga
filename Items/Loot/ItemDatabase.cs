@@ -17,6 +17,6 @@ namespace Saga.Items.Loot
         }
 
         public static IItem? GetByItemId(string itemId) => 
-            _items.TryGetValue(itemId, out var item) ? item : null;
+            _items.TryGetValue(itemId, out var item) ? item.Clone() : null;
     }
 }

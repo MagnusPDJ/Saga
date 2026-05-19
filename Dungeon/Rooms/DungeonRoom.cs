@@ -13,6 +13,8 @@ namespace Saga.Dungeon.Rooms
         public override void InitializeRoom() {
             SpawnEnemy(EnemySpawnChance);
             SpawnInteractable("chest", ChestSpawnChance);
+            SpawnInteractable("mimic", ChestSpawnChance / 4);
+            SpawnInteractable("treasurechest", ChestSpawnChance / 4);
         }
 
         public override void LoadRoom() {

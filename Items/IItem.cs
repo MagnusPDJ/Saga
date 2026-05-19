@@ -1,4 +1,6 @@
 ﻿
+using Saga.Dungeon.Rooms.Room_Objects;
+
 namespace Saga.Items
 {
     public interface IItem
@@ -9,5 +11,6 @@ namespace Saga.Items
         int ItemPrice { get; set; }
         string ItemDescription { get; init; }
         int CalculateItemPrice();
+        IItem Clone();
     }
 }

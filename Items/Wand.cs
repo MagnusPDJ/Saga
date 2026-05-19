@@ -1,7 +1,6 @@
 ﻿using Saga.Assets;
 using Saga.Character.DmgLogic;
 using Saga.Dungeon.Enemies;
-using System;
 
 namespace Saga.Items
 {
@@ -76,6 +75,14 @@ namespace Saga.Items
             HUDTools.Print($"{AttackDescription}", 15);
             (IDamageType, int) attack = (this, Program.Rand.Next(WeaponAttributes.MinDamage, WeaponAttributes.MaxDamage + 1));
             return attack;
+        }
+        public IItem Clone() {
+            
+            var clone = (Wand)this.MemberwiseClone();
+
+            clone.WeaponAttributes = WeaponAttributes.Clone();
+
+            return clone;
         }
     }
 }

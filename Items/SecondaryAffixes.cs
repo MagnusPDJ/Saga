@@ -56,5 +56,9 @@ namespace Saga.Items
         /// Convenience iterator to use foreach if desired.
         /// </summary>
         public IEnumerable<KeyValuePair<string, int>> GetAffixes() => AsEnumerable();
+
+        public SecondaryAffixes Clone() { 
+            return (SecondaryAffixes)this.MemberwiseClone();
+        }
     }
 }

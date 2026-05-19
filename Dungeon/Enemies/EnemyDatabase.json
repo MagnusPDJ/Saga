@@ -241,7 +241,7 @@
   {
     "Name": "Mimic",
     "Power": 5,
-    "PlayerDeathDescription": "The mimics tongue grabs you and you are devoured whole.",
+    "PlayerDeathDescription": " The mimics tongue grabs you and you are devoured whole.",
     "EnemyCorpseDescription": " The dead mimic has turned into a regular lifeless chest.",
     "MaxHealth": 50,
     "Health": 50,

@@ -79,5 +79,8 @@ namespace Saga.Items
                 return true;
             }
         }
+        public IItem Clone() {
+            return (ManaPotion)this.MemberwiseClone();
+        }
     }
 }

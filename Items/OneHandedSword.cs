@@ -77,5 +77,13 @@ namespace Saga.Items
             (IDamageType, int) attack = (this, Program.Rand.Next(WeaponAttributes.MinDamage, WeaponAttributes.MaxDamage + 1));
             return attack;
         }
+        public IItem Clone() {
+
+            var clone = (OneHandedSword)this.MemberwiseClone();
+
+            clone.WeaponAttributes = WeaponAttributes.Clone();
+
+            return clone;
+        }
     }
 }

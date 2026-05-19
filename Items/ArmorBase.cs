@@ -1,4 +1,5 @@
 ﻿using Saga.Assets;
+using Saga.Dungeon.Rooms.Room_Objects;
 
 namespace Saga.Items
 {
@@ -132,6 +133,15 @@ namespace Saga.Items
                 Program.CurrentPlayer.SetMana(Program.CurrentPlayer.DerivedStats.MaxMana);
             }
             return "Armor piece unequipped!";
+        }
+
+        public IItem Clone() {
+            var clone = (ArmorBase)this.MemberwiseClone();
+
+            clone.PrimaryAffixes = PrimaryAffixes.Clone();
+            clone.SecondaryAffixes = SecondaryAffixes.Clone();
+
+            return clone;
         }
     }
 }

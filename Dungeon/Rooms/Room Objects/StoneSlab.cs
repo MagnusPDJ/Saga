@@ -8,6 +8,7 @@ namespace Saga.Dungeon.Rooms.Room_Objects
     public class StoneSlab : ISearchable
     {
         public string Name => "stone slabs";
+        public string InteractableId { get; init; } = "stoneslabs";
         public string DescriptionBeforeInteracted => " You spot some loose \u001b[96mstone slabs\u001b[0m on the floor that look like you could search under them.";
         public string DescriptionAfterInteracted => " The \u001b[90mstone slabs\u001b[0m you flipped over.";
         public string LookDescription { get; set; } = string.Empty;
@@ -49,6 +50,10 @@ namespace Saga.Dungeon.Rooms.Room_Objects
                 TextInput.PressToContinue();
                 HUDTools.ClearLastLine(3);
             }
+        }
+
+        public IInteractable Clone() {
+            return (StoneSlab)this.MemberwiseClone();
         }
     }
 }

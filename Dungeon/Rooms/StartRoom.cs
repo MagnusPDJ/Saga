@@ -14,8 +14,8 @@ namespace Saga.Dungeon.Rooms
             Description = " You look around and see Gheed rummage through big wooden crates. You hear him counting.";
             Exits = [new Exit() { keyString = "1", ExitTemplateDescription = "You see a big wooden door with rusted hinges leading into the {0}.", valueRoom = new SecondRoom() }];
             Interactables = [];
-            ILootable? crate = ContainerDatabase.GetByLootableId("crate");
-            if (crate is IInteractable crateInteractable) Interactables.Add(crateInteractable);
+            IInteractable? crate = ContainerDatabase.GetByInteractableId("crate");
+            if (crate != null) Interactables.Add(crate);
         }
 
         public override void LoadRoom() {

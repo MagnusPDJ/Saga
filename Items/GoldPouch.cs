@@ -26,5 +26,8 @@ namespace Saga.Items
         public string UnEquip() {
             return "";
         }
+        public IItem Clone() {
+            return (GoldPouch)this.MemberwiseClone();
+        }
     }
 }

@@ -47,10 +47,7 @@ namespace Saga.Dungeon
                         case int n when n <= 10 && Program.CurrentPlayer.Level > 1:
                             rooms.Add(new WizardRoom());
                             break;
-                        case int n when 10 < n && n <= 20 && Program.CurrentPlayer.Level > 1:
-                            rooms.Add(new ChestRoom(roomNamesAndDesc[roomPicked][0], roomNamesAndDesc[roomPicked][1]));
-                            break;
-                        case int n when 20 < n && n <= 40:
+                        case int n when 10 < n && n <= 30:
                             rooms.Add(new HallwayRoom(hallwayNamesAndDesc[hallPicked][0], hallwayNamesAndDesc[hallPicked][1]));
                             break;
                     }                           

@@ -90,5 +90,8 @@ namespace Saga.Items
                 return true;
             }
         }
+        public IItem Clone() {
+            return (HealingPotion)this.MemberwiseClone();
+        }
     }
 }

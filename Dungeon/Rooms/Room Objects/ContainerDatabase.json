@@ -1,12 +1,11 @@
 [
   {
     "Type": "containerBase",
-    "LootableId": "chest",
+    "InteractableId": "chest",
     "Name": "wooden chest",
     "DescriptionBeforeInteracted": " A \u001b[96mwooden chest\u001b[0m you could examine.",
     "DescriptionAfterInteracted": " An empty \u001b[90mwooden chest\u001b[0m.",
     "LookDescription": " A \u001b[96mwooden chest\u001b[0m you could examine.",
-    "Examined": false,
     "LootTable": {
       "Items": [
         {
@@ -47,18 +46,138 @@
   },
   {
     "Type": "containerBase",
-    "LootableId": "crate",
+    "InteractableId": "crate",
     "Name": "crate",
     "DescriptionBeforeInteracted": " There is a wooden \u001b[96mcrate\u001b[0m you could examine.",
     "DescriptionAfterInteracted": " There is an empty wooden \u001b[90mcrate\u001b[0m.",
     "LookDescription": " There is a wooden \u001b[96mcrate\u001b[0m you could examine.",
-    "Examined": false,
     "LootTable": {
       "Items": [
         {
           "ItemId": "gold",
           "DropChance": 1.0,
           "Modifier": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "Type": "mimic",
+    "InteractableId": "mimic",
+    "Name": "treasure chest",
+    "DescriptionBeforeInteracted": " You spot a \u001b[96mtreasure chest\u001b[0m.",
+    "DescriptionAfterInteracted": " The dead mimic has turned into a regular lifeless chest.",
+    "LookDescription": " You spot a \u001b[96mtreasure chest\u001b[0m."
+  },
+  {
+    "Type": "containerBase",
+    "InteractableId": "treasurechest",
+    "Name": "treasure chest",
+    "DescriptionBeforeInteracted": " You spot a \u001b[96mtreasure chest\u001b[0m.",
+    "DescriptionAfterInteracted": " An empty \u001b[90mtreasure chest\u001b[0m.",
+    "LookDescription": " You spot a \u001b[96mtreasure chest\u001b[0m.",
+    "LootTable": {
+      "Items": [
+        {
+          "ItemId": "gold",
+          "DropChance": 1.0,
+          "Modifier": 4.0
+        },
+        {
+          "ItemId": "healingpotion",
+          "DropChance": 0.9,
+          "MinQuantity": 1,
+          "MaxQuantity": 4
+        },
+        {
+          "ItemId": "enchantedwand",
+          "DropChance": 0.5,
+          "Class": "Mage"
+        },
+        {
+          "ItemId": "gnarledstaff",
+          "DropChance": 0.25,
+          "Class": "Mage"
+        },
+        {
+          "ItemId": "arcanistsstaff",
+          "DropChance": 0.125,
+          "Class": "Mage"
+        },
+        {
+          "ItemId": "quickshortbow",
+          "DropChance": 0.5,
+          "Class": "Archer"
+        },
+        {
+          "ItemId": "sturdylongbow",
+          "DropChance": 0.25,
+          "Class": "Archer"
+        },
+        {
+          "ItemId": "marksmansrecurve",
+          "DropChance": 0.125,
+          "Class": "Archer"
+        },
+        {
+          "ItemId": "steelsword",
+          "DropChance": 0.5,
+          "Class": "Warrior"
+        },
+        {
+          "ItemId": "finelongsword",
+          "DropChance": 0.25,
+          "Class": "Warrior"
+        },
+        {
+          "ItemId": "knightsgreatsword",
+          "DropChance": 0.125,
+          "Class": "Warrior"
+        },
+        {
+          "ItemId": "runedsimplerobe",
+          "DropChance": 0.5,
+          "Class": "Mage"
+        },
+        {
+          "ItemId": "enchantedelegantrobe",
+          "DropChance": 0.25,
+          "Class": "Mage"
+        },
+        {
+          "ItemId": "arcanistsrobe",
+          "DropChance": 0.125,
+          "Class": "Mage"
+        },
+        {
+          "ItemId": "hidearmor",
+          "DropChance": 0.5,
+          "Class": "Archer"
+        },
+        {
+          "ItemId": "hunterscuirass",
+          "DropChance": 0.25,
+          "Class": "Archer"
+        },
+        {
+          "ItemId": "marksmansbrigandine",
+          "DropChance": 0.125,
+          "Class": "Archer"
+        },
+        {
+          "ItemId": "steelmailshirt",
+          "DropChance": 0.5,
+          "Class": "Warrior"
+        },
+        {
+          "ItemId": "steelbreastplate",
+          "DropChance": 0.25,
+          "Class": "Warrior"
+        },
+        {
+          "ItemId": "knightsplatearmor",
+          "DropChance": 0.125,
+          "Class": "Warrior"
         }
       ]
     }

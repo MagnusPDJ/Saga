@@ -4,10 +4,10 @@ using Saga.Items.Loot;
 namespace Saga.Dungeon.Rooms.Room_Objects
 {
     [Discriminator("containerBase")]
-    public class ContainerBase : IExaminable, ILootable
+    public class ContainerBase : ILootable
     {
         public string Name { get; set; } = string.Empty;
-        public string LootableId { get; init; } = string.Empty;
+        public string InteractableId { get; init; } = string.Empty;
         public string DescriptionBeforeInteracted { get; set; } = string.Empty;
         public string DescriptionAfterInteracted { get; set; } = string.Empty;
         public string LookDescription { get; set; } = string.Empty;
@@ -15,9 +15,10 @@ namespace Saga.Dungeon.Rooms.Room_Objects
 
         public LootTable LootTable { get; set; } = new LootTable();
 
-        public void Examine() {
+        public virtual string Examine() {
             if (!Examined) {
                 Examined = true;
+                Program.SoundController.Play("win");
                 HUDTools.Print($" You rummage through the {Name}:", 20);
                 LootSystem.GetLootFromTable(LootTable);
                 LookDescription = DescriptionAfterInteracted;
@@ -28,6 +29,11 @@ namespace Saga.Dungeon.Rooms.Room_Objects
                 TextInput.PressToContinue();
                 HUDTools.ClearLastLine(3);
             }
+            return "";
+        }
+
+        public virtual IInteractable Clone() {
+            return (ContainerBase)this.MemberwiseClone();
         }
     }
 }

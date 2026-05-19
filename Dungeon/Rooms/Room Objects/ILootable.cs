@@ -2,9 +2,8 @@
 
 namespace Saga.Dungeon.Rooms.Room_Objects
 {
-    public interface ILootable
+    public interface ILootable : IExaminable
     {
-        string LootableId { get; init; }
         LootTable LootTable { get; set; }
     }
 }

@@ -321,9 +321,8 @@ namespace Saga.Assets
             string objectToExamine = String.Join(" ", separatedInputWords.Skip(1));
             foreach (IInteractable interactable in Program.RoomController.CurrentRoom.Interactables) {
                 if (interactable is IExaminable examinable) {
-                    if (interactable.Name.Equals(objectToExamine, StringComparison.CurrentCultureIgnoreCase)) {
-                        examinable.Examine();
-                        return "";
+                    if (interactable.Name.Equals(objectToExamine, StringComparison.CurrentCultureIgnoreCase)) {                     
+                        return examinable.Examine(); ;
                     }
                 }
             }

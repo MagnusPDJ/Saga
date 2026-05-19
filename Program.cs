@@ -458,7 +458,7 @@ namespace Saga
             options.Converters.Add(new PolymorphicConverter<ITargetedSkill>());
             options.Converters.Add(new PolymorphicConverter<ISelfSkill>());
             //Loot container types til json serializer
-            options.Converters.Add(new PolymorphicConverter<ILootable>());
+            options.Converters.Add(new PolymorphicConverter<IInteractable>());
         }
     }
 }

@@ -7,6 +7,7 @@ namespace Saga.Dungeon.Rooms.Room_Objects
     public class PrisonCells : ISearchable
     {
         public string Name => "prison cells";
+        public string InteractableId { get; init; } = "prisoncells";
         public string DescriptionBeforeInteracted => " There are several \u001b[96mprison cells\u001b[0m you could search through.";
         public string DescriptionAfterInteracted => " There are several \u001b[90mprison cells\u001b[0m.";
         public string LookDescription { get; set; } = string.Empty;
@@ -57,6 +58,9 @@ namespace Saga.Dungeon.Rooms.Room_Objects
                 TextInput.PressToContinue();
                 HUDTools.ClearLastLine(3);
             }
+        }
+        public IInteractable Clone() {
+            return (PrisonCells)this.MemberwiseClone();
         }
     }
 }

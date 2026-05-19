@@ -16,5 +16,8 @@ namespace Saga.Items
         public int CalculateItemPrice() {
             return ItemPrice;
         }
+        public IItem Clone() {
+            return (CraftingItemBase)this.MemberwiseClone();
+        }
     }
 }

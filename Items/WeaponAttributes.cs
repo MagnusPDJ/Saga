@@ -31,5 +31,9 @@ namespace Saga.Items
         /// Convenience iterator to use foreach if desired.
         /// </summary>
         public IEnumerable<KeyValuePair<string, int>> GetAffixes() => AsEnumerable();
+
+        public WeaponAttributes Clone() {
+            return (WeaponAttributes)this.MemberwiseClone();
+        }
     }
 }
