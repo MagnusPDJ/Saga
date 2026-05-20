@@ -1,9 +1,6 @@
 ﻿using Saga.Assets;
 using Saga.Dungeon.Enemies;
-using Saga.Dungeon.Enemies.Interfaces;
 using Saga.Dungeon.Quests;
-using Saga.Dungeon.Rooms.Room_Objects;
-using System.Text.Json;
 
 namespace Saga.Items.Loot
 {
@@ -59,7 +56,7 @@ namespace Saga.Items.Loot
                 } else if (item is ICraftingItem cItem) {
                     int index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i is not null && i.ItemName == cItem.ItemName);
                     if (index != -1) {
-                        cItem.Amount++;
+                        ((ICraftingItem)Program.CurrentPlayer.Inventory[index]).Amount++;
                     } else {
                         index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
                         Program.CurrentPlayer.Inventory.SetValue(item, index);
