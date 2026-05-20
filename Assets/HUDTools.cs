@@ -252,7 +252,7 @@ namespace Saga.Assets
 
         // Helper: determine whether an item should be presented as a quest item for the current player
         // returns (isQuestItem, displayAmount)
-        private static (bool, int) GetQuestItemInfo(IItem? item) {
+        public static (bool, int) GetQuestItemInfo(IItem? item) {
             if (item == null) return (false, 0);           
             
             if (item is IQuestItem qitem) return (true, qitem.Amount);

@@ -48,11 +48,14 @@ namespace Saga.Items.Loot
                 return;
             }
             foreach (var item in drops) {
+                var (isQuest, amount) = HUDTools.GetQuestItemInfo(item);
                 if (item is GoldPouch goldPouch) {
                     HUDTools.Print($"\u001b[33m You loot {goldPouch.GoldAmount} gold coins.\u001b[0m", 15);
                     Program.CurrentPlayer.Equipment.AddGold(goldPouch.GoldAmount);
+                    continue;
                 } else if (item is IConsumable potion) {
                     GetPotionsByType([(potion.PotionType, potion.PotionQuantity)]);
+                    continue;
                 } else if (item is ICraftingItem cItem) {
                     int index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i is not null && i.ItemName == cItem.ItemName);
                     if (index != -1) {
@@ -60,14 +63,18 @@ namespace Saga.Items.Loot
                     } else {
                         index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
                         Program.CurrentPlayer.Inventory.SetValue(item, index);
-                    }
-                    HUDTools.Print($" You gain {item?.ItemName}", 15);
+                    }                                      
                 } else {
                     int index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
                     Program.CurrentPlayer.Inventory.SetValue(item, index);
+                }
+                if (isQuest) {
+                    HUDTools.Print($"\u001b[96m You gain {item?.ItemName}\u001b[0m", 15);
+                    Quest.UpdateQuestLog(Program.CurrentPlayer);
+                } else {
                     HUDTools.Print($" You gain {item?.ItemName}", 15);
-                }              
-            }
+                }
+            }           
         }
 
         public static void GetPotionsByType(List<(PotionType, int)> potions) {
@@ -195,182 +202,6 @@ namespace Saga.Items.Loot
                 Program.CurrentPlayer.Exp += expGain;
             }
             Program.CurrentPlayer.CheckForLevelUp();
-        }
-
-
-
-        // OLD methods  
-
-        //Metode til at få loot fra en skattekiste:
-        public static void GetTreasureChestLoot() {
-            List<IWeapon> weapons = JsonSerializer.Deserialize<List<IWeapon>>(HUDTools.ReadAllResourceText("Saga.Items.Loot.WeaponDatabase.json"), Program.Options) ?? [];
-            List<IArmor> armors = JsonSerializer.Deserialize<List<IArmor>>(HUDTools.ReadAllResourceText("Saga.Items.Loot.ArmorDatabase.json"), Program.Options) ?? [];
-            HUDTools.Print(" You find Treasure!", 10);
-            GetGold(3);
-            GetHealingPotions();
-            Console.ForegroundColor = ConsoleColor.DarkMagenta;
-            int getTreasure = Program.Rand.Next(1, 100 + 1);
-            if (getTreasure <= 20) {
-                if (Program.CurrentPlayer.CurrentClass == "Mage") {
-                    switch (Program.CurrentPlayer.Level) {
-                        case int n when 1 <= n && n < 4:
-                            int index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            var armor = armors.Find(x => x != null && x.ItemName == "Runed Simple Robe");
-                            Program.CurrentPlayer.Inventory.SetValue(armor, index);
-                            HUDTools.Print("You loot a Runed Simple Robe");
-                            break;
-                        case int n when 4 <= n && n < 7:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            armor = armors.Find(x => x != null && x.ItemName == "Enchanted Elegant Robe");
-                            Program.CurrentPlayer.Inventory.SetValue(armor, index);
-                            HUDTools.Print("You loot an Enchanted Elegant Robe");
-                            break;
-                        case int n when 7 <= n:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            armor = armors.Find(x => x != null && x.ItemName == "Arcanist's Robe");
-                            Program.CurrentPlayer.Inventory.SetValue(armor, index);
-                            HUDTools.Print("You loot an Arcanist's Robe");
-                            break;
-                        default:
-                            break;
-                    }
-                } else if (Program.CurrentPlayer.CurrentClass == "Archer") {
-                    switch (Program.CurrentPlayer.Level) {
-                        case int n when 1 <= n && n < 4:
-                            int index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            var armor = armors.Find(x => x != null && x.ItemName == "Hide Armor");
-                            Program.CurrentPlayer.Inventory.SetValue(armor, index);
-                            HUDTools.Print("You loot a Hide Armor");
-                            break;
-                        case int n when 4 <= n && n < 7:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            armor = armors.Find(x => x != null && x.ItemName == "Hunter's Cuirass");
-                            Program.CurrentPlayer.Inventory.SetValue(armor, index);
-                            HUDTools.Print("You loot a Hunter's Cuirass");
-                            break;
-                        case int n when 7 <= n:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            armor = armors.Find(x => x != null && x.ItemName == "Marksman's Brigandine");
-                            Program.CurrentPlayer.Inventory.SetValue(armor, index);
-                            HUDTools.Print("You loot a Marksman's Brigandine");
-                            break;
-                        default:
-                            break;
-                    }
-                } else if (Program.CurrentPlayer.CurrentClass == "Warrior") {
-                    switch (Program.CurrentPlayer.Level) {
-                        case int n when 1 <= n && n < 4:
-                            int index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            var armor = armors.Find(x => x != null && x.ItemName == "Steel Mail Shirt");
-                            Program.CurrentPlayer.Inventory.SetValue(armor, index);
-                            HUDTools.Print("You loot a Steel Mail Shirt");
-                            break;
-                        case int n when 4 <= n && n < 7:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            armor = armors.Find(x => x != null && x.ItemName == "Steel Breastplate");
-                            Program.CurrentPlayer.Inventory.SetValue(armor, index);
-                            HUDTools.Print("You loot a Steel Breastplate");
-                            break;
-                        case int n when 7 <= n:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            armor = armors.Find(x => x != null && x.ItemName == "Knight's Plate Armor");
-                            Program.CurrentPlayer.Inventory.SetValue(armor, index);
-                            HUDTools.Print("You loot a Knight's Plate Armor");
-                            break;
-                        default:
-                            break;
-                    }
-                }
-            } else if (20 < getTreasure && getTreasure <= 40) {
-                if (Program.CurrentPlayer.CurrentClass == "Mage") {
-                    switch (Program.CurrentPlayer.Level) {
-                        case int n when 1 <= n && n < 4:
-                            int index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            var weapon = weapons.Find(x => x != null && x.ItemName == "Enchanted Wand");
-                            Program.CurrentPlayer.Inventory.SetValue(weapon, index);
-                            HUDTools.Print("You loot an Enchanted Wand");
-                            break;
-                        case int n when 4 <= n && n < 7:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            weapon = weapons.Find(x => x != null && x.ItemName == "Gnarled Staff");
-                            Program.CurrentPlayer.Inventory.SetValue(weapon, index);
-                            HUDTools.Print("You loot a Gnarled Staff");
-                            break;
-                        case int n when 7 <= n:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            weapon = weapons.Find(x => x != null && x.ItemName == "Arcanist's Staff");
-                            Program.CurrentPlayer.Inventory.SetValue(weapon, index);
-                            HUDTools.Print("You loot an Arcanist's Staff");
-                            break;
-                        default:
-                            break;
-                    }
-                } else if (Program.CurrentPlayer.CurrentClass == "Archer") {
-                    switch (Program.CurrentPlayer.Level) {
-                        case int n when 1 <= n && n < 4:
-                            int index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            var weapon = weapons.Find(x => x != null && x.ItemName == "Quick Shortbow");
-                            Program.CurrentPlayer.Inventory.SetValue(weapon, index);
-                            HUDTools.Print("You loot a Quick Shortbow");
-                            break;
-                        case int n when 4 <= n && n < 7:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            weapon = weapons.Find(x => x != null && x.ItemName == "Sturdy Longbow");
-                            Program.CurrentPlayer.Inventory.SetValue(weapon, index);
-                            HUDTools.Print("You loot a Sturdy Longbow");
-                            break;
-                        case int n when 7 <= n:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            weapon = weapons.Find(x => x != null && x.ItemName == "Marksman's Recurve");
-                            Program.CurrentPlayer.Inventory.SetValue(weapon, index);
-                            HUDTools.Print("You loot a Marksman's Recurve");
-                            break;
-                        default:
-                            break;
-                    }
-                } else if (Program.CurrentPlayer.CurrentClass == "Warrior") {
-                    switch (Program.CurrentPlayer.Level) {
-                        case int n when 1 <= n && n < 4:
-                            int index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            var weapon = weapons.Find(x => x != null && x.ItemName == "Steel Sword");
-                            Program.CurrentPlayer.Inventory.SetValue(weapon, index);
-                            HUDTools.Print("You loot a Steel Sword");
-                            break;
-                        case int n when 4 <= n && n < 7:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            weapon = weapons.Find(x => x != null && x.ItemName == "Fine Longsword");
-                            Program.CurrentPlayer.Inventory.SetValue(weapon, index);
-                            HUDTools.Print("You loot a Fine Longsword");
-                            break;
-                        case int n when 7 <= n:
-                            index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                            weapon = weapons.Find(x => x != null && x.ItemName == "Knight's Greatsword");
-                            Program.CurrentPlayer.Inventory.SetValue(weapon, index);
-                            HUDTools.Print("You loot a Knight's Greatsword");
-                            break;
-                        default:
-                            break;
-                    }
-                }
-            }
-            Console.ResetColor();
-            TextInput.PressToContinue();
-        }
-        //Metode til at få specifikke quest items i encounters:
-        public static void GetQuestLoot(int findgold, int findpotions, string questname) {
-            GetGold(findgold);
-            if (findpotions != 0) {
-                GetHealingPotions(findpotions);
-            }
-            Console.ForegroundColor = ConsoleColor.Cyan;
-            if (questname == "MeetFlemsha") {
-                int index = Array.FindIndex(Program.CurrentPlayer.Inventory, i => i == null || Program.CurrentPlayer.Inventory.Length == 0);
-                var questItem = ItemDatabase.GetByItemId("oldkey");
-                Program.CurrentPlayer.Inventory.SetValue(questItem, index);
-                HUDTools.Print($" You gain {questItem?.ItemName}", 15);
-            }
-            Console.ResetColor();
-            Quest.UpdateQuestLog(Program.CurrentPlayer);
         }
 
     }

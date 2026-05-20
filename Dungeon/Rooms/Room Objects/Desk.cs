@@ -3,7 +3,7 @@ using Saga.Items.Loot;
 
 namespace Saga.Dungeon.Rooms.Room_Objects
 {
-    public class Desk : IExaminable
+    public class Desk : ILootable
     {
         public string Name { get; set; } = "desk";
         public string InteractableId { get; init; } = "prisoncelldesk";
@@ -11,6 +11,14 @@ namespace Saga.Dungeon.Rooms.Room_Objects
         public string DescriptionAfterInteracted => " An empty wooden \u001b[90mdesk\u001b[0m.";
         public string LookDescription { set; get; } = string.Empty;
         public bool Examined { get; set; } = false;
+
+        public LootTable LootTable { get; set; } = new() {
+            NumberOfDrops = 2,
+            Items = [
+                        new LootEntry() {ItemId = "oldkey", DropChance = 1},
+                        new LootEntry() {ItemId = "gold", DropChance = 1, Modifier = 1}
+                    ]
+        };
 
         public Desk() {
             LookDescription = DescriptionBeforeInteracted;
@@ -20,7 +28,7 @@ namespace Saga.Dungeon.Rooms.Room_Objects
             if (!Examined) {
                 Examined = true;
                 HUDTools.Print(" You rummage through dusty documents and moldy records illegible or in unknown languages,\n but in a drawer you find some gold and a key.", 20);
-                LootSystem.GetQuestLoot(1, 0, "MeetFlemsha");
+                LootSystem.GetLootFromTable(LootTable);
                 LookDescription = DescriptionAfterInteracted;
                 TextInput.PressToContinue();
                 HUDTools.ClearLastLine(6);
