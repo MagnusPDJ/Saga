@@ -525,7 +525,7 @@ namespace Saga.Assets
             stats.AppendFormat($" Casting Speed:  {player.DerivedStats.CastingSpeed}\t(Willpower and Awareness)\n");
             stats.AppendFormat($" Mana Regen:     {player.DerivedStats.ManaRegenRate}\t(Constitution and Wilpower)\n");
             stats.AppendFormat($"\n----------------------------------------- Equipment Stats ------------------------------------------\n");
-            stats.AppendFormat($" Armor Rating:  {player.Equipment.ArmorRating}\n");
+            stats.AppendFormat($" Armor Rating:  {player.Equipment.ArmorRating} => \n");
             stats.AppendFormat($"\n Weapon Attributes:\n");
             stats.AppendFormat($"  Weapon Damage:  {(player.Equipment.Right_Hand as IWeapon)?.WeaponAttributes.MinDamage}-{(player.Equipment.Right_Hand as IWeapon)?.WeaponAttributes.MaxDamage} {(player.CurrentClass == "Warrior" && (player.Equipment.Right_Hand as IWeapon is IPhysical) ? $"(+{player.Level} warrior bonus)" : "")},\t+Attack Speed:  {player.Equipment.BonusAttackSpeed},\t+Casting Speed:  {player.Equipment.BonusCastingSpeed}.\n");
             stats.AppendFormat($"\n Primary Attributes:\n");

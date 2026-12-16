@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using System.Diagnostics.CodeAnalysis;
 using Saga.Character.DmgLogic;
 using Saga.Assets;
+using Windows.ApplicationModel.VoiceCommands;
 
 namespace Saga.Character
 {  
@@ -43,6 +44,12 @@ namespace Saga.Character
             { PhysicalType.Piercing, 0 },
             { PhysicalType.Crushing, 0 }
         };
+        public Dictionary<PhysicalType, int> PhysicalResFromArmorRating { get; private set; } = new() {
+            { PhysicalType.Normal, 0 },
+            { PhysicalType.Piercing, 0 },
+            { PhysicalType.Crushing, 0 }
+        };
+
         public Dictionary<ElementalType, int> BonusElementRes { get; private set; } = new() {
             { ElementalType.Frost, 0 },
             { ElementalType.Fire, 0 },
@@ -265,9 +272,22 @@ namespace Saga.Character
             BonusManaRegenRate = bonusManaRegenRate;
             BonusActionPoints = bonusActionPoints;
             ArmorRating = armorRating;
+            PhysicalResFromArmorRating = CalculateArmorRatingBonus();
             //W affix
             BonusAttackSpeed = bonusAttackSpeed;
             BonusCastingSpeed = bonusCastingSpeed;
+        }
+
+        private Dictionary<PhysicalType, int> CalculateArmorRatingBonus() {
+            Dictionary<PhysicalType, int> armorRatingBonus = new() {
+                { PhysicalType.Normal, 0 },
+                { PhysicalType.Piercing, 0 },
+                { PhysicalType.Crushing, 0 }
+            };
+            armorRatingBonus[PhysicalType.Normal] = ArmorRating;
+            armorRatingBonus[PhysicalType.Piercing] = (int)(ArmorRating * 0.5);
+            armorRatingBonus[PhysicalType.Crushing] = (int)(ArmorRating * 0.25);
+            return armorRatingBonus;
         }
 
         public IConsumable? ChoosePotionToDrink() {
