@@ -1,4 +1,5 @@
 ﻿using Saga.Character.DmgLogic;
+using Saga.Character.Skills;
 using Saga.Items.Loot;
 
 namespace Saga.Dungeon.Enemies.Behaviour
@@ -20,6 +21,7 @@ namespace Saga.Dungeon.Enemies.Behaviour
         public override Dictionary<PhysicalType, int> PhysicalResistance { get => inner.PhysicalResistance; set => inner.PhysicalResistance = value; }
         public override Dictionary<ElementalType, int> ElementalResistance { get => inner.ElementalResistance; set => inner.ElementalResistance = value; }
         public override Dictionary<MagicalType, int> MagicalResistance { get => inner.MagicalResistance; set => inner.MagicalResistance = value; }
+        public override List<List<ISkill>> Skills { get => inner.Skills; set => inner.Skills = value; }
 
         public override List<string> Tags { get => inner.Tags; set => inner.Tags = value; }
         public override int ExpGain { get => inner.ExpGain; set => inner.ExpGain = value; }

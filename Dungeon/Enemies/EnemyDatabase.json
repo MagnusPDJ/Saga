@@ -6,7 +6,6 @@
     "EnemyCorpseDescription": " The guard lies dead at your feet, a pool of blood is slowly forming around his head.",
     "MaxHealth": 6,
     "Health": 6,
-    "Attack": 2,
     "Initiative": 1,
     "Armor": 1,
     "PhysicalResistance": {
@@ -28,6 +27,20 @@
       "Life": 0,
       "Death": 0
     },
+    "Skills": [
+      [
+        {
+          "Type": "monsterBasicAttack",
+          "Name": "Swing",
+          "Description": "The captor swings at you with his sword",
+          "DamageType": {
+            "Type": "physicalDamage",
+            "PhysicalType": 0
+          },
+          "DamageAmount": 2
+        }
+      ]
+    ],
     "Tags": [ "Human", "Living" ],
     "ExpGain": 20,
     "LootTable": {

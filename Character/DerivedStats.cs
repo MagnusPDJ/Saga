@@ -68,6 +68,12 @@ namespace Saga.Character
             Initiative = CalculateInitiative() + _player!.Equipment.BonusInitiative + _player!.BuffedStats.BuffInitiative;
 
             Dictionary<PhysicalType, int> resultPRes = new(CalculatePhysicalResistance());
+            foreach (var kv in _player!.Equipment.PhysicalResFromArmorRating) { 
+                if (resultPRes.ContainsKey(kv.Key))
+                    resultPRes[kv.Key] += kv.Value;
+                else
+                    resultPRes[kv.Key] = kv.Value;
+            }
             foreach (var kv in _player!.Equipment.BonusPhysicalRes) {
                 if (resultPRes.ContainsKey(kv.Key))
                     resultPRes[kv.Key] += kv.Value;

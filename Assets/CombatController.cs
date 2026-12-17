@@ -223,17 +223,15 @@ namespace Saga.Assets
                 break;
             }
         }
+
         void EnemyActions() {
-            int attack = _enemy.Attack;
-            attack -= Program.CurrentPlayer.DerivedStats.ArmorRating;
-            if (attack <= 0) {
-                attack = 1;
-            }
-            Program.CurrentPlayer.TakeDamage(attack);
-            HUDTools.Print($" The Enemy Attacked and dealt {attack} damage!\n", 10);
-            TextInput.PressToContinue();
-            HUDTools.ClearLastLine(3);
+            var skill = _enemy.Skills
+                .SelectMany(branch => branch)
+                .OfType<ITargetedSkill>()
+                .FirstOrDefault();
+            skill?.Activate(_enemy, Program.CurrentPlayer);
         }
+
         bool CanUseAction(IAction action) {
             if (action is IActiveSkill basicAttack && basicAttack.Name == "Basic Attack") {
                 if (basicAttack.ActionPointCost / _player.DerivedStats.AttackSpeed <= RemainingActionPoints) {

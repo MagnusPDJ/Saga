@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Text.Json;
 
 namespace Saga.Dungeon.Enemies
@@ -54,8 +54,9 @@ namespace Saga.Dungeon.Enemies
         }
 
         private static EnemyBase Clone(EnemyBase template) {
-            var json = JsonSerializer.Serialize(template);
-            return JsonSerializer.Deserialize<EnemyBase>(json)!;
+            var json = JsonSerializer.Serialize(template, Program.Options);
+            return JsonSerializer.Deserialize<EnemyBase>(json, Program.Options)
+                   ?? throw new JsonException($"Failed to clone enemy '{template.Name}'.");
         }
     }
 

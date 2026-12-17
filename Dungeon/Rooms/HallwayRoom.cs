@@ -1,5 +1,6 @@
 ﻿using Saga.Assets;
 using Saga.Items.Loot;
+using Saga.Character.DmgLogic;
 
 namespace Saga.Dungeon.Rooms
 {
@@ -120,8 +121,8 @@ namespace Saga.Dungeon.Rooms
                         TextInput.PressToContinue();
                     } else {
                         Program.SoundController.Play("darts");
-                        HUDTools.Print($" Darts fly out of the walls! You take 2 damage.)", 10);
-                        Program.CurrentPlayer.TakeDamage(2);
+                        int dartDamage = Program.CurrentPlayer.TakeDamage(new ElementalDamage(ElementalType.Poison), 2);
+                        HUDTools.Print($" Darts fly out of the walls! You take {dartDamage} damage.)", 10);                  
                         TextInput.PressToContinue();
                         Program.CurrentPlayer.CheckForDeath(" You start to feel sick. The poison from the darts slowly kills you");
                     }

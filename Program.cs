@@ -1,5 +1,6 @@
-﻿using Saga.Assets;
+using Saga.Assets;
 using Saga.Character;
+using Saga.Character.DmgLogic;
 using Saga.Character.Skills;
 using Saga.Dungeon;
 using Saga.Dungeon.Enemies;
@@ -56,7 +57,8 @@ namespace Saga
         public static Random Rand { get; set; } = new();
         //Gør savefilen nemmere at læse.
         public static JsonSerializerOptions Options { get; set; } = new() { 
-            WriteIndented = true, 
+            WriteIndented = true,
+            PropertyNameCaseInsensitive = true
         };
 
         //Spillets udførelse ved opstart
@@ -445,6 +447,11 @@ namespace Saga
             }
         }
         private static void SetUpJsonConverters(JsonSerializerOptions options) {
+            //Damage types til json serializer
+            options.Converters.Add(new PolymorphicConverter<IDamageType>());
+            options.Converters.Add(new PolymorphicConverter<IPhysical>());
+            options.Converters.Add(new PolymorphicConverter<IElemental>());
+            options.Converters.Add(new PolymorphicConverter<IMagical>());
             //Item types til json serializer
             options.Converters.Add(new PolymorphicConverter<IItem>());
             options.Converters.Add(new PolymorphicConverter<IEquipable>());

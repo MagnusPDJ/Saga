@@ -272,13 +272,13 @@ namespace Saga.Character
             BonusManaRegenRate = bonusManaRegenRate;
             BonusActionPoints = bonusActionPoints;
             ArmorRating = armorRating;
-            PhysicalResFromArmorRating = CalculateArmorRatingBonus();
+            PhysicalResFromArmorRating = CalculatePhysicalResFromRating();
             //W affix
             BonusAttackSpeed = bonusAttackSpeed;
             BonusCastingSpeed = bonusCastingSpeed;
         }
 
-        private Dictionary<PhysicalType, int> CalculateArmorRatingBonus() {
+        private Dictionary<PhysicalType, int> CalculatePhysicalResFromRating() {
             Dictionary<PhysicalType, int> armorRatingBonus = new() {
                 { PhysicalType.Normal, 0 },
                 { PhysicalType.Piercing, 0 },

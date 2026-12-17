@@ -1,4 +1,5 @@
 ﻿using Saga.Character.DmgLogic;
+using Saga.Character.Skills;
 using Saga.Items.Loot;
 
 namespace Saga.Dungeon.Enemies
@@ -33,6 +34,7 @@ namespace Saga.Dungeon.Enemies
             { MagicalType.Life, 0 },
             { MagicalType.Death, 0 }
         };
+        public virtual List<List<ISkill>> Skills { get; set; } = [];
         public virtual List<string> Tags { get; set; } = [];
         public virtual int ExpGain { get; set; }
         public virtual LootTable LootTable { get; set; } = new();
