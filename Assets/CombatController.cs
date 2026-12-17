@@ -225,11 +225,7 @@ namespace Saga.Assets
         }
 
         void EnemyActions() {
-            var skill = _enemy.Skills
-                .SelectMany(branch => branch)
-                .OfType<ITargetedSkill>()
-                .FirstOrDefault();
-            skill?.Activate(_enemy, Program.CurrentPlayer);
+            (_enemy.Skills[0] as ITargetedSkill)?.Activate(_enemy, Program.CurrentPlayer);
         }
 
         bool CanUseAction(IAction action) {

@@ -718,7 +718,7 @@ namespace Saga.Assets
             Console.WriteLine(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>   In Combat!   <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
             Console.WriteLine($" Turn: {cController.Turn} \tLocation: {Program.RoomController.CurrentRoom.RoomName}\n");
             Console.WriteLine($" Fighting: {Monster.Name}!");
-            Console.WriteLine($" Power: {Monster.Power}\tAttack: {Monster.Attack}\tEnemy health: {Monster.Health}/{Monster.MaxHealth}");
+            Console.WriteLine($" Power: {Monster.Power}\t{Monster.Skills[0].Name}: {(Monster.Skills[0] as MonsterBasicAttack)?.GetDamageInfo()}\tEnemy health: {Monster.Health}/{Monster.MaxHealth}");
             if (player.DerivedStats.Initiative >= Monster.Initiative) {
                 Console.WriteLine("\n----------------------------------------------------------------------------------------------------");
                 Console.WriteLine("  You go first!\n");

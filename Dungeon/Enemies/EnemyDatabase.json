@@ -27,19 +27,17 @@
       "Life": 0,
       "Death": 0
     },
-    "Skills": [
-      [
-        {
-          "Type": "monsterBasicAttack",
-          "Name": "Swing",
-          "Description": "The captor swings at you with his sword",
-          "DamageType": {
-            "Type": "physicalDamage",
-            "PhysicalType": 0
-          },
-          "DamageAmount": 2
-        }
-      ]
+    "Skills": [    
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Swing Weapon",
+        "Description": "The captor swung at you with his sword",
+        "DamageType": {
+          "Type": "physicalDamage",
+          "PhysicalType": "Normal"
+        },
+        "DamageAmount": 2
+      }      
     ],
     "Tags": [ "Human", "Living" ],
     "ExpGain": 20,
@@ -66,7 +64,6 @@
     "EnemyCorpseDescription": " The feral dog lies dead, its body torn and bleeding.",
     "MaxHealth": 8,
     "Health": 8,
-    "Attack": 2,
     "Initiative": 2,
     "Armor": 0,
     "PhysicalResistance": {
@@ -88,6 +85,18 @@
       "Life": 0,
       "Death": 0
     },
+    "Skills": [    
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Claw",
+        "Description": "The feral dog lunged at you with its claws",
+        "DamageType": {
+          "Type": "physicalDamage",
+          "PhysicalType": "Normal"
+        },
+        "DamageAmount": 2
+      }      
+    ],
     "Tags": [ "Beast", "Living" ],
     "ExpGain": 35
   },
@@ -120,6 +129,18 @@
       "Life": 0,
       "Death": 0
     },
+    "Skills": [      
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Bite",
+        "Description": "The huge rat bit you",
+        "DamageType": {
+          "Type": "physicalDamage",
+          "PhysicalType": "Normal"
+        },
+        "DamageAmount": 2
+      }     
+    ],
     "Tags": [ "Beast", "Living" ],
     "ExpGain": 40,
     "LootTable": {
@@ -138,7 +159,6 @@
     "EnemyCorpseDescription": " The bat lies still on the cold floor, guts ripped open. It is starting to smell foul.",
     "MaxHealth": 6,
     "Health": 6,
-    "Attack": 4,
     "Initiative": 1,
     "Armor": 0,
     "PhysicalResistance": {
@@ -160,6 +180,18 @@
       "Life": 0,
       "Death": 0
     },
+    "Skills": [    
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Bite",
+        "Description": "The giant bat bit you",
+        "DamageType": {
+          "Type": "physicalDamage",
+          "PhysicalType": "Normal"
+        },
+        "DamageAmount": 4
+      }      
+    ],
     "Tags": [ "Beast", "Living" ],
     "ExpGain": 40,
     "LootTable": {
@@ -178,7 +210,6 @@
     "EnemyCorpseDescription": " There is a slimy pool slowly melting the floor creating unbearable fumes.",
     "MaxHealth": 12,
     "Health": 12,
-    "Attack": 1,
     "Initiative": 1,
     "Armor": 0,
     "PhysicalResistance": {
@@ -200,6 +231,18 @@
       "Life": 0,
       "Death": 0
     },
+    "Skills": [     
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Spit Poison",
+        "Description": "The big slime spat at you",
+        "DamageType": {
+          "Type": "elementalDamage",
+          "ElementalType": "Poison"
+        },
+        "DamageAmount": 1
+      }      
+    ],
     "Tags": [ "Mythical", "Living" ],
     "ExpGain": 40,
     "LootTable": {
@@ -218,7 +261,6 @@
     "EnemyCorpseDescription": " The kobold lies dead, murdered, candle brutally taken.",
     "MaxHealth": 7,
     "Health": 7,
-    "Attack": 3,
     "Initiative": 1,
     "Armor": 1,
     "PhysicalResistance": {
@@ -240,6 +282,18 @@
       "Life": 0,
       "Death": 0
     },
+    "Skills": [     
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Swing Weapon",
+        "Description": "The kobold swung its weapon at you",
+        "DamageType": {
+          "Type": "physicalDamage",
+          "PhysicalType": "Normal"
+        },
+        "DamageAmount": 3
+      }      
+    ],
     "Tags": [ "Troll", "Living" ],
     "ExpGain": 40,
     "LootTable": {
@@ -258,7 +312,6 @@
     "EnemyCorpseDescription": " The dead mimic has turned into a regular lifeless chest.",
     "MaxHealth": 50,
     "Health": 50,
-    "Attack": 10,
     "Initiative": 3,
     "Armor": 5,
     "PhysicalResistance": {
@@ -280,6 +333,18 @@
       "Life": -50,
       "Death": 100
     },
+    "Skills": [    
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Tongue Whip",
+        "Description": "The mimic whipped you with its tongue",
+        "DamageType": {
+          "Type": "physicalDamage",
+          "PhysicalType": "Crushing"
+        },
+        "DamageAmount": 10
+      }      
+    ],
     "Tags": [ "Mythical", "Living" ],
     "ExpGain": 200,
     "LootTable": {
@@ -298,7 +363,7 @@
         {
           "ItemId": "enchantedwand",
           "DropChance": 0.5,
-          "Class": "Mage"  
+          "Class": "Mage"
         },
         {
           "ItemId": "gnarledstaff",
@@ -395,7 +460,6 @@
     "EnemyCorpseDescription": " The dark wizard has evaporated and only his clothes lie in stack on the floor.",
     "MaxHealth": 100,
     "Health": 100,
-    "Attack": 20,
     "Initiative": 5,
     "Armor": 5,
     "PhysicalResistance": {
@@ -417,6 +481,18 @@
       "Life": -50,
       "Death": 100
     },
+    "Skills": [     
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Fireball",
+        "Description": "The dark wizard cast a fireball",
+        "DamageType": {
+          "Type": "elementalDamage",
+          "ElementalType": "Fire"
+        },
+        "DamageAmount": 20
+      }    
+    ],
     "Tags": [ "Human", "Boss", "Living" ],
     "ExpGain": 500,
     "LootTable": {
@@ -445,7 +521,6 @@
     "PlayerDeathDescription": "Your soul is ripped from your body by dark magic.",
     "MaxHealth": 300,
     "Health": 300,
-    "Attack": 25,
     "Initiative": 8,
     "Armor": 5,
     "PhysicalResistance": {
@@ -467,6 +542,18 @@
       "Life": -50,
       "Death": 100
     },
+    "Skills": [   
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Chaos Bolt",
+        "Description": "The ancient lich cast a chaos bolt",
+        "DamageType": {
+          "Type": "magicalDamage",
+          "MagicalType": "Chaos"
+        },
+        "DamageAmount": 25
+      }
+    ],
     "Tags": [ "Undead", "Boss" ],
     "ExpGain": 200
   },
@@ -476,7 +563,6 @@
     "PlayerDeathDescription": "You are torn apart by rattling bones...",
     "MaxHealth": 50,
     "Health": 50,
-    "Attack": 10,
     "Initiative": 5,
     "Armor": 2,
     "PhysicalResistance": {
@@ -498,16 +584,28 @@
       "Life": -50,
       "Death": 50
     },
+    "Skills": [      
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Swing Weapon",
+        "Description": "The skeleton warrior swung its weapon",
+        "DamageType": {
+          "Type": "physicalDamage",
+          "PhysicalType": "Normal"
+        },
+        "DamageAmount": 10
+      }    
+    ],
     "Tags": [ "Undead" ],
     "ExpGain": 15
   },
   {
     "Name": "Goblin Raider",
     "Power": 3,
-    "PlayerDeathDescription": "The goblin collapses, cursing you as it dies.",
+    "PlayerDeathDescription": "The goblin raider stabs you in the chest, laughing as you fall to the ground.",
+    "EnemyDeathDescription": "The goblin collapses, cursing you as it dies.",
     "MaxHealth": 35,
     "Health": 35,
-    "Attack": 8,
     "Initiative": 7,
     "Armor": 1,
     "PhysicalResistance": {
@@ -529,16 +627,28 @@
       "Life": 0,
       "Death": 0
     },
+    "Skills": [   
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Fire Arrow",
+        "Description": "The goblin raider fired an arrow",
+        "DamageType": {
+          "Type": "physicalDamage",
+          "PhysicalType": "Piercing"
+        },
+        "DamageAmount": 8
+      }    
+    ],
     "Tags": [ "Greenskin", "Living" ],
     "ExpGain": 10
   },
   {
     "Name": "Orc Warrior",
     "Power": 3,
-    "PlayerDeathDescription": "The orc falls heavily, but snarls with its last breath.",
+    "PlayerDeathDescription": "The orc swings its axe, cleaving you in two.",
+    "EnemyDeathDescription": "The orc falls heavily, but snarls with its last breath.",
     "MaxHealth": 80,
     "Health": 80,
-    "Attack": 15,
     "Initiative": 6,
     "Armor": 4,
     "PhysicalResistance": {
@@ -560,16 +670,28 @@
       "Life": 0,
       "Death": 0
     },
+    "Skills": [   
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Swing Weapon",
+        "Description": "The orc swung its axe",
+        "DamageType": {
+          "Type": "physicalDamage",
+          "PhysicalType": "Normal"
+        },
+        "DamageAmount": 15
+      }    
+    ],
     "Tags": [ "Greenskin", "Living" ],
     "ExpGain": 25
   },
   {
     "Name": "Fire Elemental",
     "Power": 10,
-    "PlayerDeathDescription": "The elemental dissipates into smoke and embers.",
+    "PlayerDeathDescription": "The elemental engulfs you in flames, burning you to ashes.",
+    "EnemyDeathDescription": "The elemental dissipates into smoke and embers.",
     "MaxHealth": 120,
     "Health": 120,
-    "Attack": 20,
     "Initiative": 10,
     "Armor": 3,
     "PhysicalResistance": {
@@ -591,6 +713,18 @@
       "Life": 0,
       "Death": 0
     },
+    "Skills": [     
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Fire Blast",
+        "Description": "The elemental unleashes a blast of fire",
+        "DamageType": {
+          "Type": "elementalDamage",
+          "ElementalType": "Fire"
+        },
+        "DamageAmount": 20
+      }     
+    ],
     "Tags": [ "Mythical", "Boss" ],
     "ExpGain": 150
   }

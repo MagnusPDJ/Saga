@@ -27,5 +27,16 @@ namespace Saga.Character.Skills
             HUDTools.ClearLastLine(3);
             return true;
         }
+
+        public string GetDamageInfo() {
+            if (DamageType is PhysicalDamage physicalDamage) {
+                return $"{DamageAmount} ({physicalDamage.PhysicalType})";
+            } else if (DamageType is ElementalDamage elementalDamage) {
+                return $"{DamageAmount} ({elementalDamage.ElementalType})";
+            } else if (DamageType is MagicalDamage magicalDamage) {
+                return $"{DamageAmount} ({magicalDamage.MagicalType})";
+            }
+            return $"{DamageAmount} (Unknown)";
+        }
     }
 }

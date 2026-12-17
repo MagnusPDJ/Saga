@@ -58,7 +58,8 @@ namespace Saga
         //Gør savefilen nemmere at læse.
         public static JsonSerializerOptions Options { get; set; } = new() { 
             WriteIndented = true,
-            PropertyNameCaseInsensitive = true
+            PropertyNameCaseInsensitive = true,
+            Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() }
         };
 
         //Spillets udførelse ved opstart

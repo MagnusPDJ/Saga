@@ -11,8 +11,7 @@ namespace Saga.Dungeon.Enemies
         public virtual string PlayerDeathDescription { get; set; } = string.Empty;
         public virtual string EnemyCorpseDescription {  get; set; } = string.Empty;
         public virtual int MaxHealth { get; set; }
-        public virtual int Health { get; set; }
-        public virtual int Attack { get; set; }        
+        public virtual int Health { get; set; }   
         public virtual int Initiative { get; set; }
         public virtual int Armor { get; set; }
         public virtual Dictionary<PhysicalType, int> PhysicalResistance { get; set; } = new() {
@@ -34,7 +33,7 @@ namespace Saga.Dungeon.Enemies
             { MagicalType.Life, 0 },
             { MagicalType.Death, 0 }
         };
-        public virtual List<List<ISkill>> Skills { get; set; } = [];
+        public virtual List<ISkill> Skills { get; set; } = [];
         public virtual List<string> Tags { get; set; } = [];
         public virtual int ExpGain { get; set; }
         public virtual LootTable LootTable { get; set; } = new();
