@@ -192,51 +192,51 @@ namespace Saga.Character
                 case IPhysical physical:
                     switch (physical.PhysicalType) {
                         case PhysicalType.Normal:
-                            damage = (int)(damage * (1 - (DerivedStats.PhysicalResistance[PhysicalType.Normal] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.PhysicalResistance[PhysicalType.Normal] / 100.0)));
                             break;
                         case PhysicalType.Piercing:
-                            damage = (int)(damage * (1 - (DerivedStats.PhysicalResistance[PhysicalType.Piercing] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.PhysicalResistance[PhysicalType.Piercing] / 100.0)));
                             break;
                         case PhysicalType.Crushing:
-                            damage = (int)(damage * (1 - (DerivedStats.PhysicalResistance[PhysicalType.Crushing] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.PhysicalResistance[PhysicalType.Crushing] / 100.0)));
                             break;
                     }
                     break;
                 case IElemental elemental:
                     switch (elemental.ElementalType) {
                         case ElementalType.Frost:
-                            damage = (int)(damage * (1 - (DerivedStats.ElementalResistance[ElementalType.Frost] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.ElementalResistance[ElementalType.Frost] / 100.0)));
                             break;
                         case ElementalType.Fire:
-                            damage = (int)(damage * (1 - (DerivedStats.ElementalResistance[ElementalType.Fire] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.ElementalResistance[ElementalType.Fire] / 100.0)));
                             break;
                         case ElementalType.Poison:
-                            damage = (int)(damage * (1 - (DerivedStats.ElementalResistance[ElementalType.Poison] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.ElementalResistance[ElementalType.Poison] / 100.0)));
                             break;
                         case ElementalType.Lightning:
-                            damage = (int)(damage * (1 - (DerivedStats.ElementalResistance[ElementalType.Lightning] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.ElementalResistance[ElementalType.Lightning] / 100.0)));
                             break;
                     }
                     break;
                 case IMagical magical:
                     switch (magical.MagicalType) {
                         case MagicalType.Arcane:
-                            damage = (int)(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Arcane] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Arcane] / 100.0)));
                             break;
                         case MagicalType.Chaos:
-                            damage = (int)(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Chaos] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Chaos] / 100.0)));
                             break;
                         case MagicalType.Void:
-                            damage = (int)(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Void] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Void] / 100.0)));
                             break;
                         case MagicalType.Nature:
-                            damage = (int)(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Nature] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Nature] / 100.0)));
                             break;
                         case MagicalType.Life:
-                            damage = (int)(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Life] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Life] / 100.0)));
                             break;
                         case MagicalType.Death:
-                            damage = (int)(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Death] / 100.0)));
+                            damage = (int)Math.Ceiling(damage * (1 - (DerivedStats.MagicalResistance[MagicalType.Death] / 100.0)));
                             break;
                     }
                     break;

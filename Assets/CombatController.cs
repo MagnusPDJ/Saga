@@ -134,6 +134,7 @@ namespace Saga.Assets
                     var potion = _player.Equipment.ChoosePotionToDrink();
                     if (potion != null && CanUseAction(potion)) {
                         bool usedAP = potion.Consume();
+
                         SpendActionPoints(usedAP, potion);
                     }                    
                 break;
@@ -249,14 +250,13 @@ namespace Saga.Assets
                 }             
             } else if (action is IConsumable potion) {
                 int hbIndex = _player.BuffedStats.ActiveBuffs.FindIndex(buff => buff.Name == "Haste");
-                bool potionDrunk;
+                bool firstPotionDrunk;
                 if (hbIndex != -1) {
-                    potionDrunk = ((HasteBuff)_player.BuffedStats.ActiveBuffs[hbIndex]).PotionDrunk;
+                    firstPotionDrunk = ((HasteBuff)_player.BuffedStats.ActiveBuffs[hbIndex]).PotionDrunk;
                 } else {
-                    potionDrunk = true;
+                    firstPotionDrunk = true;
                 }
-                if (!potionDrunk) {
-                    ((HasteBuff)_player.BuffedStats.ActiveBuffs[hbIndex]).PotionDrunk = true;
+                if (!firstPotionDrunk) {                 
                     return true;
                 }
                 if (potion.ActionPointCost <= RemainingActionPoints) {
@@ -277,7 +277,7 @@ namespace Saga.Assets
                 } else if (action is IActiveSkill castingSkill && castingSkill.SpeedType == "Casting Speed") {
                     RemainingActionPoints -= castingSkill.ActionPointCost / _player.DerivedStats.CastingSpeed;
                 } else if (action is IConsumable potion) {
-                    RemainingActionPoints -= potion.ActionPointCost;
+                    RemainingActionPoints -= potion.ActionPointCost;                                      
                 }
                 if (RemainingActionPoints < 0) {
                     RemainingActionPoints = 0;

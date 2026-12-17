@@ -51,6 +51,7 @@ namespace Saga.Character.Buffs
 
         public virtual void OnApply(Player player) { }
         public virtual void OnRemove(Player player) { }
+        public virtual void TickBuff() { RemainingTurns--; }
 
         public IEnumerable<KeyValuePair<string, int>> AsEnumerable() { 
             yield return new(nameof(Strength), Strength);

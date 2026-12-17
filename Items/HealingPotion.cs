@@ -1,4 +1,6 @@
 ﻿using Saga.Assets;
+using Saga.Character;
+using Saga.Character.Buffs;
 using Saga.Character.DmgLogic;
 
 namespace Saga.Items
@@ -52,43 +54,40 @@ namespace Saga.Items
             return " Potion unequipped!";
         }
         public bool Consume() {
+            int mageBonus = 0;
             if (Program.CurrentPlayer.Health == Program.CurrentPlayer.DerivedStats.MaxHealth) {
                 HUDTools.Print(" You are already at max health...", 5);
                 TextInput.PressToContinue();
                 HUDTools.ClearLastLine(3);
                 return false;
-            } else if (Program.CurrentPlayer.CurrentClass == "Mage") {
-                int mageBonus = 1 + Program.CurrentPlayer.Level * 2;
-                PotionQuantity--;
-                if (PotionQuantity == 0) {
-                    Program.CurrentPlayer.Equipment.RemovePotion();
-                }
+            }         
+            if (Program.CurrentPlayer.CurrentClass == "Mage") {
+                mageBonus = 1 + Program.CurrentPlayer.Level * 2;
                 HUDTools.Print(" You use a healing potion amplified by your magic", 10);
-                Program.CurrentPlayer.RegainHealth(PotionPotency + mageBonus);
-                if (Program.CurrentPlayer.Health == Program.CurrentPlayer.DerivedStats.MaxHealth) {
-                    HUDTools.Print(" You heal to max health!", 10);
-                } else {
-                    HUDTools.Print($" You gain {PotionPotency + mageBonus} health", 10);
-                }
-                TextInput.PressToContinue();
-                HUDTools.ClearLastLine(4);
-                return true;
             } else {
                 HUDTools.Print(" You use a healing potion", 10);
-                PotionQuantity--;
-                if (PotionQuantity == 0) {
-                    Program.CurrentPlayer.Equipment.RemovePotion();
-                }
-                Program.CurrentPlayer.RegainHealth(PotionPotency);
-                if (Program.CurrentPlayer.Health == Program.CurrentPlayer.DerivedStats.MaxHealth) {
-                    HUDTools.Print(" You heal to max health!", 10);
-                } else {
-                    HUDTools.Print($" You gain {PotionPotency} health", 10);
-                }
-                TextInput.PressToContinue();
-                HUDTools.ClearLastLine(4);
-                return true;
+            }     
+            PotionQuantity--;
+            if (PotionQuantity == 0) {
+                Program.CurrentPlayer.Equipment.RemovePotion();
             }
+            Program.CurrentPlayer.RegainHealth(PotionPotency + mageBonus);
+            
+            if (Program.CurrentPlayer.Health == Program.CurrentPlayer.DerivedStats.MaxHealth) {
+                HUDTools.Print(" You heal to max health!", 10);
+            } else {
+                HUDTools.Print($" You gain {PotionPotency + mageBonus} health", 10);
+            }
+
+            TextInput.PressToContinue();
+            HUDTools.ClearLastLine(4);
+
+            int hbIndex = Program.CurrentPlayer.BuffedStats.ActiveBuffs.FindIndex(buff => buff.Name == "Haste");
+            if (!((HasteBuff)Program.CurrentPlayer.BuffedStats.ActiveBuffs[hbIndex]).PotionDrunk) {
+                ((HasteBuff)Program.CurrentPlayer.BuffedStats.ActiveBuffs[hbIndex]).PotionDrunk = true;
+                return false;
+            }
+            return true;
         }
         public IItem Clone() {
             return (HealingPotion)this.MemberwiseClone();

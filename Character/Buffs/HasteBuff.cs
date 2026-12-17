@@ -16,5 +16,10 @@ namespace Saga.Character.Buffs
             HUDTools.Print($" Your {Name} buff has worn off", 3);
         }
 
+        public override void TickBuff() {
+            base.TickBuff();
+            PotionDrunk = false;
+        }
+
     }
 }

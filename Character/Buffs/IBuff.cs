@@ -29,6 +29,7 @@ namespace Saga.Character.Buffs
 
         void OnApply(Player player);
         void OnRemove(Player player);
+        void TickBuff();
         public IEnumerable<KeyValuePair<string, int>> AsEnumerable();
     }
 }

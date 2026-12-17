@@ -210,9 +210,9 @@ namespace Saga.Character
         public void TickBuffs() {
             for (int i = ActiveBuffs.Count - 1; i >= 0; i--) {
                 var buff = ActiveBuffs[i];
-                buff.RemainingTurns--;
+                buff.TickBuff();
                 if (buff.RemainingTurns <= 0) {
-                    buff.OnRemove(_player!);
+                     buff.OnRemove(_player!);
                     ActiveBuffs.RemoveAt(i);
                     BuffsChanged?.Invoke();
                 }
