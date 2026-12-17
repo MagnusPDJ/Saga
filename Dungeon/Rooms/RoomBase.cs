@@ -16,6 +16,7 @@ namespace Saga.Dungeon.Rooms
         public EnemyBase? Enemy { set; get; } = null;
         public bool EnemySpawned { set; get; } = false;
         public bool Cleared { set; get; } = false;
+        public bool Event { set; get; } = false;
         public string CorpseDescription { set; get; } = "";
 
         public virtual void InitializeRoom() { }

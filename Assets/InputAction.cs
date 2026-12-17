@@ -19,10 +19,15 @@ namespace Saga.Assets
                 TextInput.PressToContinue();
                 HUDTools.ClearLastLine(3);
                 return "";
+            } else if (Program.RoomController.CurrentRoom.Event) {
+                HUDTools.Print($"You cannot leave the room until you have completed the event...", 10);
+                TextInput.PressToContinue();
+                HUDTools.ClearLastLine(3);
+                return "";
             }
 
             // Universal "go home" support
-            if (separatedInputWords[1].Equals("home", StringComparison.OrdinalIgnoreCase) && Program.RoomController.CurrentRoom.RoomName != "Jail cells") {
+            if (separatedInputWords[1].Equals("home", StringComparison.OrdinalIgnoreCase)) {
                 HUDTools.Print("Are you sure you want to return? (Y/N)", 10);
                 string confirm = TextInput.UserKeyInput();
                 if (confirm == "y") {

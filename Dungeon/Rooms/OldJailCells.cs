@@ -14,6 +14,7 @@ namespace Saga.Dungeon.Rooms
             Description = " You look around the old jail.";
             MaxExits = 1;
             Interactables = [new PrisonCells(), new Desk()];
+            Event = true;
         }
 
         public override void LoadRoom() {
@@ -62,7 +63,9 @@ namespace Saga.Dungeon.Rooms
                 }
             }
             Cleared = true;
+            Event = false;
         }
+
         public override void IdleInRoom() {
             string exit = "";
             HUDTools.RoomHUD();

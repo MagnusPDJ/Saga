@@ -83,7 +83,7 @@ namespace Saga.Items
             HUDTools.ClearLastLine(4);
 
             int hbIndex = Program.CurrentPlayer.BuffedStats.ActiveBuffs.FindIndex(buff => buff.Name == "Haste");
-            if (!((HasteBuff)Program.CurrentPlayer.BuffedStats.ActiveBuffs[hbIndex]).PotionDrunk) {
+            if (hbIndex != -1 && !((HasteBuff)Program.CurrentPlayer.BuffedStats.ActiveBuffs[hbIndex]).PotionDrunk) {
                 ((HasteBuff)Program.CurrentPlayer.BuffedStats.ActiveBuffs[hbIndex]).PotionDrunk = true;
                 return false;
             }
