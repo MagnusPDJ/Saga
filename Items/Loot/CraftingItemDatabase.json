@@ -33,5 +33,33 @@
     "ItemName": "Grey Powder",
     "ItemDescription": "A grey dust collected from the robes of the dark wizard.",
     "ItemPrice": 300
+  },
+  {
+    "Type": "craftingItem",
+    "ItemId": "sturdybone",
+    "ItemName": "Sturdy Bone",
+    "ItemDescription": "Whoever this belonged to didn't suffer from osteoporosis.",
+    "ItemPrice": 50
+  },
+  {
+    "Type": "craftingItem",
+    "ItemId": "rottenflesh",
+    "ItemName": "Rotten Flesh",
+    "ItemDescription": "A chunk of decayed flesh. Don't let people see you with this.",
+    "ItemPrice": 10
+  },
+  {
+    "Type": "craftingItem",
+    "ItemId": "sharpteeth",
+    "ItemName": "Sharp Teeth",
+    "ItemDescription": "A set of sharp teeth for a daring toothfairy.",
+    "ItemPrice": 10
+  },
+  {
+    "Type": "craftingItem",
+    "ItemId": "spidersilk",
+    "ItemName": "Spider Silk",
+    "ItemDescription": "Silk from a giant spider, very strong and durable.",
+    "ItemPrice": 50
   }
 ]

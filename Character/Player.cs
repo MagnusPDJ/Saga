@@ -35,6 +35,7 @@ namespace Saga.Character
         public List<Quest> CompletedQuests { get; set; }
         public List<NonPlayableCharacters> NpcsInCamp { get; set; }
         public int TimesExplored { get; set; }
+        public int MonstersDefeated { get; set; }
 
         public event Action? PlayerChanged;
 
@@ -59,6 +60,7 @@ namespace Saga.Character
             Mana = DerivedStats.MaxMana;
             FreeSkillPoints = 0;
             TimesExplored = 0;
+            MonstersDefeated = 0;
             BuffedStats.BuffsChanged += () => PlayerChanged?.Invoke();
             Equipment.EquipmentChanged += () => PlayerChanged?.Invoke();
             Attributes.AttributesChanged += () => PlayerChanged?.Invoke();         
@@ -78,17 +80,19 @@ namespace Saga.Character
         public void LevelUp() {
             int levels = 0;
             Program.SoundController.Play("levelup");
+            int newAttributePoints = 2;
+            int newSkillPoints = Program.CurrentPlayer.Level % 2 == 0 ? 1 : 0;
             while (CanLevelUp()) {
                 Program.CurrentPlayer.Exp -= LevelUpValue;
                 Program.CurrentPlayer.Level++;
-                Program.CurrentPlayer.FreeAttributePoints += 6;
-                Program.CurrentPlayer.FreeSkillPoints++;
+                Program.CurrentPlayer.FreeAttributePoints += newAttributePoints;
+                Program.CurrentPlayer.FreeSkillPoints += newSkillPoints;
                 levels++;
             }
             SetLevelUpValue();
             Program.CurrentPlayer.RegenToFull();
 
-            HUDTools.Print($"\u001b[34m Congratulations! You are now level {Level}! You've gained 6 attribute point and 1 skill point.\u001b[0m", 20);
+            HUDTools.Print($"\u001b[34m Congratulations! You are now level {Level}! You've gained {newAttributePoints} attribute points{(newSkillPoints == 0 ? "." : " and " + newSkillPoints + " skill points.")}\u001b[0m", 20);
         }
         //Metode til udregning af det exp det koster at level op.
         public void SetLevelUpValue() {

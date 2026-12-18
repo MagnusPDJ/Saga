@@ -44,6 +44,7 @@ namespace Saga.Assets
                 Program.SoundController.Play("win");
                 LootSystem.GetCombatLoot(_enemy, $" You Won against the {_enemy.Name} on turn {Turn}!");
                 Act1Quest.GainQuestProgress(_enemy);
+                _player.MonstersDefeated++;
             }
             _player.CheckForDeath(_enemy.PlayerDeathDescription);
         }

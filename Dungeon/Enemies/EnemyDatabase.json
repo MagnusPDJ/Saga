@@ -2,7 +2,7 @@
   {
     "Name": "Human captor",
     "Power": 1,
-    "PlayerDeathDescription": "Your captor hits you in the stomach - as he pulls out is weapon your intestines pour on the floor.",
+    "PlayerDeathDescription": " Your captor hits you in the stomach - as he pulls out is weapon your intestines pour on the floor.",
     "EnemyCorpseDescription": " The guard lies dead at your feet, a pool of blood is slowly forming around his head.",
     "MaxHealth": 6,
     "Health": 6,
@@ -60,7 +60,7 @@
   {
     "Name": "Feral dog",
     "Power": 1,
-    "PlayerDeathDescription": "The dog clamps onto your throat, ripping it open and drowning your scream in a wet gurgle.",
+    "PlayerDeathDescription": " The dog clamps onto your throat, ripping it open and drowning your scream in a wet gurgle.",
     "EnemyCorpseDescription": " The feral dog lies dead, its body torn and bleeding.",
     "MaxHealth": 8,
     "Health": 8,
@@ -103,7 +103,7 @@
   {
     "Name": "Huge Rat",
     "Power": 1,
-    "PlayerDeathDescription": "The rat tackles you. In an instant, hundreds swarm your body, gnawing and devouring you alive.",
+    "PlayerDeathDescription": " The rat tackles you. In an instant, hundreds swarm your body, gnawing and devouring you alive.",
     "EnemyCorpseDescription": " The huge rat is dead laying in a pool of its own blood.",
     "MaxHealth": 9,
     "Health": 9,
@@ -155,7 +155,7 @@
   {
     "Name": "Giant Bat",
     "Power": 1,
-    "PlayerDeathDescription": "The bat overpowers you and bites into your neck slowly draining your blood of every drop.",
+    "PlayerDeathDescription": " The bat overpowers you and bites into your neck slowly draining your blood of every drop.",
     "EnemyCorpseDescription": " The bat lies still on the cold floor, guts ripped open. It is starting to smell foul.",
     "MaxHealth": 6,
     "Health": 6,
@@ -456,7 +456,7 @@
   {
     "Name": "Dark Wizard",
     "Power": 10,
-    "PlayerDeathDescription": "Your soul is ripped from your body by dark magic.",
+    "PlayerDeathDescription": " Your soul is ripped from your body by dark magic.",
     "EnemyCorpseDescription": " The dark wizard has evaporated and only his clothes lie in stack on the floor.",
     "MaxHealth": 100,
     "Health": 100,
@@ -518,7 +518,8 @@
   {
     "Name": "Ancient Lich",
     "Power": 30,
-    "PlayerDeathDescription": "Your soul is ripped from your body by dark magic.",
+    "PlayerDeathDescription": " Your soul is ripped from your body by dark magic.",
+    "EnemyCorpseDescription": " The ancient lich has crumbled to a pile of dust.",
     "MaxHealth": 300,
     "Health": 300,
     "Initiative": 8,
@@ -560,10 +561,11 @@
   {
     "Name": "Skeleton Warrior",
     "Power": 5,
-    "PlayerDeathDescription": "You are torn apart by rattling bones...",
-    "MaxHealth": 50,
-    "Health": 50,
-    "Initiative": 5,
+    "PlayerDeathDescription": " You are torn apart by rattling bones...",
+    "EnemyCorpseDescription": " The skeleton lies in pieces on the floor, its bones scattered.",
+    "MaxHealth": 25,
+    "Health": 25,
+    "Initiative": 3,
     "Armor": 2,
     "PhysicalResistance": {
       "Normal": 0,
@@ -584,7 +586,7 @@
       "Life": -50,
       "Death": 50
     },
-    "Skills": [      
+    "Skills": [
       {
         "Type": "monsterBasicAttack",
         "Name": "Swing Weapon",
@@ -593,17 +595,25 @@
           "Type": "physicalDamage",
           "PhysicalType": "Normal"
         },
-        "DamageAmount": 10
-      }    
+        "DamageAmount": 3
+      }
     ],
     "Tags": [ "Undead" ],
-    "ExpGain": 15
+    "ExpGain": 60,
+    "LootTable": {
+      "Items": [
+        {
+          "ItemId": "sturdybone",
+          "DropChance": 1.0
+        }
+      ]
+    }
   },
   {
     "Name": "Goblin Raider",
     "Power": 3,
-    "PlayerDeathDescription": "The goblin raider stabs you in the chest, laughing as you fall to the ground.",
-    "EnemyDeathDescription": "The goblin collapses, cursing you as it dies.",
+    "PlayerDeathDescription": " The goblin raider stabs you in the chest, laughing as you fall to the ground.",
+    "EnemyCorpseDescription": " The goblin lies on the ground, its body torn apart.",
     "MaxHealth": 35,
     "Health": 35,
     "Initiative": 7,
@@ -645,8 +655,8 @@
   {
     "Name": "Orc Warrior",
     "Power": 3,
-    "PlayerDeathDescription": "The orc swings its axe, cleaving you in two.",
-    "EnemyDeathDescription": "The orc falls heavily, but snarls with its last breath.",
+    "PlayerDeathDescription": " The orc swings its axe, cleaving you in two.",
+    "EnemyCorpseDescription": " The orc lies on the ground, its body torn apart.",
     "MaxHealth": 80,
     "Health": 80,
     "Initiative": 6,
@@ -688,8 +698,8 @@
   {
     "Name": "Fire Elemental",
     "Power": 10,
-    "PlayerDeathDescription": "The elemental engulfs you in flames, burning you to ashes.",
-    "EnemyDeathDescription": "The elemental dissipates into smoke and embers.",
+    "PlayerDeathDescription": " The elemental engulfs you in flames, burning you to ashes.",
+    "EnemyCorpseDescription": " The elemental has dissipated into smoke and embers.",
     "MaxHealth": 120,
     "Health": 120,
     "Initiative": 10,
@@ -713,7 +723,7 @@
       "Life": 0,
       "Death": 0
     },
-    "Skills": [     
+    "Skills": [
       {
         "Type": "monsterBasicAttack",
         "Name": "Fire Blast",
@@ -723,9 +733,162 @@
           "ElementalType": "Fire"
         },
         "DamageAmount": 20
-      }     
+      }
     ],
     "Tags": [ "Mythical", "Boss" ],
     "ExpGain": 150
+  },
+  {
+    "Name": "Zombie",
+    "Power": 5,
+    "PlayerDeathDescription": " Your brain is consumed by the zombie's hunger...",
+    "EnemyCorpseDescription": " The zombie lies dead, its body leaving a rancid smell.",
+    "MaxHealth": 20,
+    "Health": 20,
+    "Initiative": 1,
+    "Armor": 2,
+    "PhysicalResistance": {
+      "Normal": 0,
+      "Piercing": -10,
+      "Crushing": 10
+    },
+    "ElementalResistance": {
+      "Frost": 20,
+      "Fire": -20,
+      "Poison": 0,
+      "Lightning": 0
+    },
+    "MagicalResistance": {
+      "Arcane": 0,
+      "Chaos": 0,
+      "Void": 0,
+      "Nature": 0,
+      "Life": -50,
+      "Death": 50
+    },
+    "Skills": [
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Bite",
+        "Description": "The zombie bit you",
+        "DamageType": {
+          "Type": "physicalDamage",
+          "PhysicalType": "Normal"
+        },
+        "DamageAmount": 4
+      }
+    ],
+    "Tags": [ "Undead" ],
+    "ExpGain": 60,
+    "LootTable": {
+      "Items": [
+        {
+          "ItemId": "rottenflesh",
+          "DropChance": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "Name": "Troglodyte",
+    "Power": 5,
+    "PlayerDeathDescription": " The troglodyte stabs you in the neck with its spear and you scream in agony...",
+    "EnemyCorpseDescription": " The troglodyte lies dead, its glassy eyes still staring.",
+    "MaxHealth": 15,
+    "Health": 15,
+    "Initiative": 3,
+    "Armor": 2,
+    "PhysicalResistance": {
+      "Normal": 0,
+      "Piercing": -10,
+      "Crushing": 10
+    },
+    "ElementalResistance": {
+      "Frost": 20,
+      "Fire": -20,
+      "Poison": 0,
+      "Lightning": 0
+    },
+    "MagicalResistance": {
+      "Arcane": 0,
+      "Chaos": 0,
+      "Void": 0,
+      "Nature": 0,
+      "Life": -50,
+      "Death": 50
+    },
+    "Skills": [
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Stab",
+        "Description": "The troglodyte stabbed you with its spear",
+        "DamageType": {
+          "Type": "physicalDamage",
+          "PhysicalType": "Piercing"
+        },
+        "DamageAmount": 4
+      }
+    ],
+    "Tags": [ "Dragon", "Living" ],
+    "ExpGain": 60,
+    "LootTable": {
+      "Items": [
+        {
+          "ItemId": "sharpteeth",
+          "DropChance": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "Name": "Spider",
+    "Power": 5,
+    "PlayerDeathDescription": " The spider bites you and you feel the poison spreading through your veins...",
+    "EnemyCorpseDescription": " The spider lies on its back curled up.",
+    "MaxHealth": 20,
+    "Health": 20,
+    "Initiative": 3,
+    "Armor": 2,
+    "PhysicalResistance": {
+      "Normal": 0,
+      "Piercing": -10,
+      "Crushing": 10
+    },
+    "ElementalResistance": {
+      "Frost": 20,
+      "Fire": -20,
+      "Poison": 0,
+      "Lightning": 0
+    },
+    "MagicalResistance": {
+      "Arcane": 0,
+      "Chaos": 0,
+      "Void": 0,
+      "Nature": 0,
+      "Life": -50,
+      "Death": 50
+    },
+    "Skills": [
+      {
+        "Type": "monsterBasicAttack",
+        "Name": "Bite",
+        "Description": "The spider bit you",
+        "DamageType": {
+          "Type": "elementalDamage",
+          "ElementalType": "Poison"
+        },
+        "DamageAmount": 4
+      }
+    ],
+    "Tags": [ "Beast", "Living" ],
+    "ExpGain": 60,
+    "LootTable": {
+      "Items": [
+        {
+          "ItemId": "spidersilk",
+          "DropChance": 1.0
+        }
+      ]
+    }
   }
 ]

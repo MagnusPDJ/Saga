@@ -18,7 +18,8 @@
         "MinLevel": 1,
         "MaxLevel": 5,
         "Enemies": {
-          "Huge Rat": 1
+          "Huge Rat": 2,
+          "Skeleton Warrior": 1
         }
       }
     ]
@@ -30,7 +31,8 @@
         "MinLevel": 1,
         "MaxLevel": 5,
         "Enemies": {
-          "Kobold": 1
+          "Kobold": 2,
+          "Troglodyte": 1
         }
       }
     ]
@@ -42,7 +44,8 @@
         "MinLevel": 1,
         "MaxLevel": 5,
         "Enemies": {
-          "Big Slime": 1
+          "Big Slime": 2,
+          "Zombie":  1
         }
       }
     ]
@@ -54,7 +57,8 @@
         "MinLevel": 1,
         "MaxLevel": 5,
         "Enemies": {
-          "Giant Bat": 1
+          "Giant Bat": 2,
+          "Spider":  1
         }
       }
     ]

@@ -122,7 +122,7 @@ namespace Saga.Dungeon.Rooms
                     } else {
                         Program.SoundController.Play("darts");
                         int dartDamage = Program.CurrentPlayer.TakeDamage(new ElementalDamage(ElementalType.Poison), 2);
-                        HUDTools.Print($" Darts fly out of the walls! You take {dartDamage} damage.)", 10);                  
+                        HUDTools.Print($" Darts fly out of the walls! You take {dartDamage} damage (Poison).)", 10);                  
                         TextInput.PressToContinue();
                         Program.CurrentPlayer.CheckForDeath(" You start to feel sick. The poison from the darts slowly kills you");
                     }

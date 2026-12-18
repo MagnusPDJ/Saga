@@ -510,7 +510,7 @@ namespace Saga.Assets
         public static void DisplayStats(Player player) {
             StringBuilder stats = new("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Character screen ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
             stats.AppendFormat($" Name: {player.Name}\t\t\tClass: {player.CurrentClass}\n");
-            stats.AppendFormat($" Level: {player.Level}\t\t\tTimes Explored: {player.TimesExplored}\n");
+            stats.AppendFormat($" Level: {player.Level}\t\t\tTimes Explored: {player.TimesExplored}\t\t\tMonsters Defeated: {player.MonstersDefeated}\n");
             stats.AppendFormat($" EXP  [{ProgressBarForPrint("+", " ", (decimal)player.Exp / (decimal)player.GetLevelUpValue(), 25)}] {player.Exp}/{player.GetLevelUpValue()}\n");
             stats.AppendFormat($"\n---------------------------------------------- Stats -----------------------------------------------\n");
             stats.AppendFormat($" ┌(S)trength ⤵           {player.Attributes.Strength}\t=> Elemental Resistance:  {FormatDictionary(player.DerivedStats.ElementalResistance)}\n");
